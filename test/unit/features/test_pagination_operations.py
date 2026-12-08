@@ -23,6 +23,8 @@ from ibmcloudant.features.pagination import _MAX_LIMIT, Pager, PagerType, Pagina
 @pytest.mark.usefixtures("errors")
 class TestPaginationOperations(MockClientBaseCase):
 
+  # POST_INDEX_INFO pages are a single result, not a list of rows, so it has dedicated tests
+  row_pager_types = tuple(t for t in PagerType if t != PagerType.POST_INDEX_INFO)
   test_page_size = 10
   # tuples of test parameters
   # total items, page size
@@ -49,7 +51,7 @@ class TestPaginationOperations(MockClientBaseCase):
     return expected_pages
 
   def test_pager(self):
-    for pager_type in PagerType:
+    for pager_type in self.row_pager_types:
       with self.subTest(pager_type):
         for page_set in self.page_sets:
           with self.subTest(page_set):
@@ -76,7 +78,7 @@ class TestPaginationOperations(MockClientBaseCase):
               self.assertEqual(len(actual_items), expected_items_count, 'The items should be unique.')
 
   def test_pages(self):
-    for pager_type in PagerType:
+    for pager_type in self.row_pager_types:
       with self.subTest(pager_type):
         for page_set in self.page_sets:
           with self.subTest(page_set):
@@ -101,7 +103,7 @@ class TestPaginationOperations(MockClientBaseCase):
               self.assertEqual(len(actual_items), expected_items_count, 'The items should be unique.')
 
   def test_rows(self):
-    for pager_type in PagerType:
+    for pager_type in self.row_pager_types:
       with self.subTest(pager_type):
         for page_set in self.page_sets:
           with self.subTest(page_set):
@@ -122,7 +124,7 @@ class TestPaginationOperations(MockClientBaseCase):
 
   def test_pager_errors(self):
     page_size = _MAX_LIMIT
-    for pager_type in PagerType:
+    for pager_type in self.row_pager_types:
       with self.subTest(pager_type):
         for error in (*self.terminal_errors, *self.transient_errors):
           expected_exception = self.make_error_exception(error)
@@ -152,7 +154,7 @@ class TestPaginationOperations(MockClientBaseCase):
 
   def test_pages_errors(self):
     page_size = _MAX_LIMIT
-    for pager_type in PagerType:
+    for pager_type in self.row_pager_types:
       with self.subTest(pager_type):
         for error in (*self.terminal_errors, *self.transient_errors):
           expected_exception = self.make_error_exception(error)
@@ -173,7 +175,7 @@ class TestPaginationOperations(MockClientBaseCase):
 
   def test_rows_errors(self):
     page_size = _MAX_LIMIT
-    for pager_type in PagerType:
+    for pager_type in self.row_pager_types:
       with self.subTest(pager_type):
         for error in (*self.terminal_errors, *self.transient_errors):
           expected_exception = self.make_error_exception(error)

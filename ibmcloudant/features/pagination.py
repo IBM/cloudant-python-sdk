@@ -1,5 +1,5 @@
 # coding: utf-8
-# © Copyright IBM Corporation 2025.
+# © Copyright IBM Corporation 2025, 2026.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -30,12 +30,12 @@ from typing import Generic, Optional, Protocol, TypeVar
 
 from ibm_cloud_sdk_core import DetailedResponse
 from ibmcloudant.cloudant_v1 import CloudantV1,\
-  AllDocsResult, DocsResultRow, Document, FindResult, SearchResult, SearchResultRow, ViewResult, ViewResultRow
+  AllDocsResult, DocsResultRow, Document, FindResult, IndexInfoResult, SearchResult, SearchResultRow, ViewResult, ViewResultRow
 
 # Type variable for the result
-R = TypeVar('R', AllDocsResult, FindResult, SearchResult, ViewResult)
+R = TypeVar('R', AllDocsResult, FindResult, IndexInfoResult, SearchResult, ViewResult)
 # Type variable for the items
-I = TypeVar('I', DocsResultRow, Document, SearchResultRow, ViewResultRow)
+I = TypeVar('I', DocsResultRow, Document, IndexInfoResult, SearchResultRow, ViewResultRow)
 # Type variable for the key in key based paging
 K = TypeVar('K')
 
@@ -52,6 +52,7 @@ class PagerType(Enum):
   POST_ALL_DOCS = auto()
   POST_DESIGN_DOCS = auto()
   POST_FIND = auto()
+  POST_INDEX_INFO = auto()
   POST_PARTITION_ALL_DOCS = auto()
   POST_PARTITION_FIND = auto()
   POST_PARTITION_SEARCH = auto()
@@ -183,6 +184,10 @@ class Pagination:
       return Pagination(client, _DesignDocsPageIterator, kwargs)
     if type == PagerType.POST_FIND:
       return Pagination(client, _FindPageIterator, kwargs)
+    if type == PagerType.POST_INDEX_INFO:
+      cls._validate_option_absent('key', kwargs, _DOCS_KEY_ERROR)
+      cls._validate_options_absent(('keys',), kwargs)
+      return Pagination(client, _IndexInfoPageIterator, kwargs)
     if type == PagerType.POST_PARTITION_ALL_DOCS:
       cls._validate_option_absent('key', kwargs, _DOCS_KEY_ERROR)
       cls._validate_options_absent(('keys',), kwargs)
@@ -294,14 +299,17 @@ class _BasePageIterator(Iterator[Sequence[I]]):
     result: dict = response.get_result()
     typed_result: R = self._result_converter()(result)
     items: list[I] = self._items(typed_result)
-    if len(items) < self._page_size:
-      self._has_next = False
-    else:
+    self._has_next = self._has_next_from(typed_result, items)
+    if self._has_next:
       self._next_page_opts = self._get_next_page_options(typed_result)
     return items
 
   def _page_size_from_opts_limit(self, opts:dict) -> int:
     return opts.get('limit', _MAX_LIMIT)
+
+  # Default implementation for paginations that complete when there are fewer rows than a full page
+  def _has_next_from(self, result: R, items: list[I]) -> bool:
+    return len(items) >= self._page_size
 
   @abstractmethod
   def _result_converter(self) -> Callable[[dict], R]:
@@ -412,6 +420,32 @@ class _FindPartitionPageIterator(_FindBasePageIterator):
 
   def __init__(self, client: CloudantV1, opts: dict):
     super().__init__(client, client.post_partition_find, opts)
+
+class _IndexInfoPageIterator(_BasePageIterator):
+  """
+  Index info pages are always a single IndexInfoResult row.
+  The bookmark from a result is the start_key of the next request.
+  The limit governs the number of design documents in each result.
+  """
+
+  def __init__(self, client: CloudantV1, opts: dict):
+    # Index info requests allow skip, but it should only be used on the first request.
+    # Since we don't want it on subsequent page requests we need to exclude it from
+    # fixed opts used for the partial function.
+    super().__init__(client, client.post_index_info, ('skip', 'start_key',), opts)
+
+  def _has_next_from(self, result: IndexInfoResult, items: list[IndexInfoResult]) -> bool:
+    # There are more pages only when there is a non-empty bookmark
+    return bool(result.bookmark)
+
+  def _get_next_page_options(self, result: IndexInfoResult) -> dict:
+    return {'start_key': result.bookmark}
+
+  def _items(self, result: IndexInfoResult) -> list[IndexInfoResult]:
+    return [result]
+
+  def _result_converter(self):
+    return IndexInfoResult.from_dict
 
 class _SearchBasePageIterator(_BookmarkPageIterator):
 
