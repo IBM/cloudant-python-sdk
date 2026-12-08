@@ -24,7 +24,8 @@ class TestPaginationOptionValidation(TestCase):
   search_paginations = (PagerType.POST_SEARCH, PagerType.POST_PARTITION_SEARCH)
   view_paginations = (PagerType.POST_PARTITION_VIEW, PagerType.POST_VIEW)
   view_like_paginations = (*all_doc_paginations, *view_paginations)
-  all_paginations = (*find_paginations, *search_paginations, *view_like_paginations)
+  index_info_paginations = (PagerType.POST_INDEX_INFO,)
+  all_paginations = (*find_paginations, *index_info_paginations, *search_paginations, *view_like_paginations)
 
   def test_valid_limits(self):
       test_limits = (_MIN_LIMIT, _MAX_LIMIT - 1, _MAX_LIMIT, None)
