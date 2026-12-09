@@ -6084,36 +6084,26 @@ class TestPostIndexInfo:
 
         # Set up parameter values
         db = 'testString'
-        att_encoding_info = False
-        attachments = False
-        conflicts = False
         descending = False
-        include_docs = False
-        inclusive_end = True
-        limit = 0
-        skip = 0
-        update_seq = False
         end_key = 'testString'
+        inclusive_end = True
         key = 'testString'
         keys = ['_design/cookbook']
+        limit = 0
+        skip = 0
         start_key = 'testString'
         type = ['search']
 
         # Invoke method
         response = _service.post_index_info(
             db,
-            att_encoding_info=att_encoding_info,
-            attachments=attachments,
-            conflicts=conflicts,
             descending=descending,
-            include_docs=include_docs,
-            inclusive_end=inclusive_end,
-            limit=limit,
-            skip=skip,
-            update_seq=update_seq,
             end_key=end_key,
+            inclusive_end=inclusive_end,
             key=key,
             keys=keys,
+            limit=limit,
+            skip=skip,
             start_key=start_key,
             type=type,
             headers={},
@@ -6128,18 +6118,13 @@ class TestPostIndexInfo:
 
         # Validate body params
         req_body = json.loads(str(responses.calls[0].request.body, 'utf-8'))
-        assert req_body['att_encoding_info'] == False
-        assert req_body['attachments'] == False
-        assert req_body['conflicts'] == False
         assert req_body['descending'] == False
-        assert req_body['include_docs'] == False
-        assert req_body['inclusive_end'] == True
-        assert req_body['limit'] == 0
-        assert req_body['skip'] == 0
-        assert req_body['update_seq'] == False
         assert req_body['end_key'] == 'testString'
+        assert req_body['inclusive_end'] == True
         assert req_body['key'] == 'testString'
         assert req_body['keys'] == ['_design/cookbook']
+        assert req_body['limit'] == 0
+        assert req_body['skip'] == 0
         assert req_body['start_key'] == 'testString'
         assert req_body['type'] == ['search']
 
@@ -6170,18 +6155,13 @@ class TestPostIndexInfo:
 
         # Set up parameter values
         db = 'testString'
-        att_encoding_info = False
-        attachments = False
-        conflicts = False
         descending = False
-        include_docs = False
-        inclusive_end = True
-        limit = 0
-        skip = 0
-        update_seq = False
         end_key = 'testString'
+        inclusive_end = True
         key = 'testString'
         keys = ['_design/cookbook']
+        limit = 0
+        skip = 0
         start_key = 'testString'
         type = ['search']
 

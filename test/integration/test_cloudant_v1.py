@@ -935,18 +935,13 @@ class TestCloudantV1:
     def test_post_index_info(self):
         response = self.cloudant_service.post_index_info(
             db='testString',
-            att_encoding_info=False,
-            attachments=False,
-            conflicts=False,
             descending=False,
-            include_docs=False,
-            inclusive_end=True,
-            limit=0,
-            skip=0,
-            update_seq=False,
             end_key='testString',
+            inclusive_end=True,
             key='testString',
             keys=['_design/cookbook'],
+            limit=0,
+            skip=0,
             start_key='testString',
             type=['search'],
         )
