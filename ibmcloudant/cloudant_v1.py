@@ -129,13 +129,22 @@ class CloudantV1(CloudantBaseService):
         """
         Retrieve provisioned throughput capacity information.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use the
+        Resource Controller API
+        [`Get a resource
+        instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance)
+        method to view the configured throughput blocks.
         View the amount of provisioned throughput capacity that is allocated to an IBM
         Cloudant instance and what is the target provisioned throughput capacity.
 
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `CapacityThroughputInformation` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: get_capacity_throughput_information')
 
         headers = {}
         sdk_headers = get_sdk_headers(
@@ -168,6 +177,11 @@ class CloudantV1(CloudantBaseService):
         """
         Update the target provisioned throughput capacity.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use the
+        Resource Controller API
+        [`Update a resource
+        instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance)
+        method to set the throughput blocks.
         Sets the target provisioned throughput capacity for an IBM Cloudant instance. When
         target capacity is changed, the current capacity asynchronously changes to meet
         the target capacity.
@@ -178,7 +192,11 @@ class CloudantV1(CloudantBaseService):
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `CapacityThroughputInformation` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: put_capacity_throughput_configuration')
 
         if blocks is None:
             raise ValueError('blocks must be provided')
@@ -3273,13 +3291,22 @@ class CloudantV1(CloudantBaseService):
         """
         Retrieve activity tracking events information.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use the
+        Resource Controller API
+        [`Get a resource
+        instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance)
+        method to view event types.
         Check event types sent to IBM Cloud Activity Tracker Event Routing for the IBM
         Cloudant instance.
 
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `ActivityTrackerEvents` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: get_activity_tracker_events')
 
         headers = {}
         sdk_headers = get_sdk_headers(
@@ -3312,6 +3339,11 @@ class CloudantV1(CloudantBaseService):
         """
         Modify activity tracking events configuration.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use the
+        Resource Controller API
+        [`Update a resource
+        instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance)
+        method to configure event types.
         Configure event types sent to IBM Cloud Activity Tracker Event Routing for the IBM
         Cloudant instance.
 
@@ -3321,7 +3353,11 @@ class CloudantV1(CloudantBaseService):
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `Ok` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: post_activity_tracker_events')
 
         if types is None:
             raise ValueError('types must be provided')
@@ -3363,12 +3399,21 @@ class CloudantV1(CloudantBaseService):
         """
         Retrieve maximum allowed database count.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use the
+        Resource Controller API
+        [`Get a resource
+        instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance)
+        method to view the database limit.
         Retrieves the maximum number of databases currently allowed in the instance.
 
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `CapacityDatabasesInformation` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: get_capacity_databases_information')
 
         headers = {}
         sdk_headers = get_sdk_headers(
@@ -3400,12 +3445,21 @@ class CloudantV1(CloudantBaseService):
         """
         Retrieve current database count.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM
+        Cloud Monitoring APIs. For example, use
+        [Prometheus instant
+        queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to
+        retrieve database count metrics.
         Retrieves the current number of databases that exist in the instance.
 
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `CurrentDatabasesInformation` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: get_current_databases_information')
 
         headers = {}
         sdk_headers = get_sdk_headers(
@@ -3437,6 +3491,11 @@ class CloudantV1(CloudantBaseService):
         """
         Retrieve the current provisioned throughput capacity consumption.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM
+        Cloud Monitoring APIs. For example, use
+        [Prometheus instant
+        queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to
+        retrieve throughput consumption metrics.
         View the current consumption of provisioned throughput capacity for an IBM
         Cloudant instance. The current consumption shows the quantities of reads, writes,
         and global queries conducted against the instance for a given second.
@@ -3444,7 +3503,11 @@ class CloudantV1(CloudantBaseService):
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `CurrentThroughputInformation` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: get_current_throughput_information')
 
         headers = {}
         sdk_headers = get_sdk_headers(
@@ -3551,18 +3614,13 @@ class CloudantV1(CloudantBaseService):
         self,
         db: str,
         *,
-        att_encoding_info: Optional[bool] = None,
-        attachments: Optional[bool] = None,
-        conflicts: Optional[bool] = None,
         descending: Optional[bool] = None,
-        include_docs: Optional[bool] = None,
-        inclusive_end: Optional[bool] = None,
-        limit: Optional[int] = None,
-        skip: Optional[int] = None,
-        update_seq: Optional[bool] = None,
         end_key: Optional[str] = None,
+        inclusive_end: Optional[bool] = None,
         key: Optional[str] = None,
         keys: Optional[List[str]] = None,
+        limit: Optional[int] = None,
+        skip: Optional[int] = None,
         start_key: Optional[str] = None,
         type: Optional[List[str]] = None,
         **kwargs,
@@ -3578,31 +3636,17 @@ class CloudantV1(CloudantBaseService):
         are fully built, for example before switching traffic to a replica.
 
         :param str db: Path parameter to specify the database name.
-        :param bool att_encoding_info: (optional) Parameter to specify whether to
-               include the encoding information for compressed attachments. This only
-               applies when requesting documents in the response.
-        :param bool attachments: (optional) Parameter to specify whether to include
-               attachment content in included document content or only the attachment
-               metadata. This only applies when requesting documents in the response.
-        :param bool conflicts: (optional) Parameter to specify whether to include a
-               list of conflicted revisions in each returned document. This only applies
-               when requesting documents in the response.
         :param bool descending: (optional) Parameter to specify whether to return
                the documents in descending by key order.
-        :param bool include_docs: (optional) Parameter to specify whether to
-               include the full content of the documents in the response.
+        :param str end_key: (optional) Schema for a document ID.
         :param bool inclusive_end: (optional) Parameter to specify whether to
                include the specified end key in the result.
+        :param str key: (optional) Schema for a document ID.
+        :param List[str] keys: (optional) Schema for a list of document IDs.
         :param int limit: (optional) Parameter to specify the number of returned
                documents to limit the result to.
         :param int skip: (optional) Parameter to specify the number of records
                before starting to return the results.
-        :param bool update_seq: (optional) Parameter to specify whether to include
-               in the response an update_seq value indicating the sequence id of the
-               database the view reflects.
-        :param str end_key: (optional) Schema for a document ID.
-        :param str key: (optional) Schema for a document ID.
-        :param List[str] keys: (optional) Schema for a list of document IDs.
         :param str start_key: (optional) Schema for a document ID.
         :param List[str] type: (optional) Index types to filter results by. If
                omitted, the response includes all index types.
@@ -3622,18 +3666,13 @@ class CloudantV1(CloudantBaseService):
         headers.update(sdk_headers)
 
         data = {
-            'att_encoding_info': att_encoding_info,
-            'attachments': attachments,
-            'conflicts': conflicts,
             'descending': descending,
-            'include_docs': include_docs,
-            'inclusive_end': inclusive_end,
-            'limit': limit,
-            'skip': skip,
-            'update_seq': update_seq,
             'end_key': end_key,
+            'inclusive_end': inclusive_end,
             'key': key,
             'keys': keys,
+            'limit': limit,
+            'skip': skip,
             'start_key': start_key,
             'type': type,
         }
@@ -7502,6 +7541,8 @@ class CloudantV1(CloudantBaseService):
         """
         Generates API keys for apps or persons to enable database access.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use IAM
+        authentication instead.
         Generates API keys to enable database access for a person or application, but
         without creating a new IBM Cloudant account for that person or application. An API
         key is a randomly generated username and password. The key is given the wanted
@@ -7510,7 +7551,11 @@ class CloudantV1(CloudantBaseService):
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `ApiKeysResult` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: post_api_keys')
 
         headers = {}
         sdk_headers = get_sdk_headers(
@@ -7548,6 +7593,8 @@ class CloudantV1(CloudantBaseService):
         """
         Modify only Cloudant related database permissions.
 
+        This API is available for Gen 1 instances only. For Gen 2 instances, use IAM
+        authentication instead.
         Modify only Cloudant related permissions to database. Be careful: by removing an
         API key from the list, you remove the API key from the list of users that have
         access to the database.
@@ -7569,7 +7616,11 @@ class CloudantV1(CloudantBaseService):
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `Ok` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: put_cloudant_security_configuration')
 
         if not db:
             raise ValueError('db must be provided')
@@ -7756,6 +7807,11 @@ class CloudantV1(CloudantBaseService):
         """
         Retrieve CORS configuration information.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use the
+        Resource Controller API
+        [`Get a resource
+        instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance)
+        method to view the CORS configuration.
         Lists all Cross-origin resource sharing (CORS) configuration. CORS defines a way
         in which the browser and the server interact to determine whether or not to allow
         the request.
@@ -7763,7 +7819,11 @@ class CloudantV1(CloudantBaseService):
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `CorsInformation` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: get_cors_information')
 
         headers = {}
         sdk_headers = get_sdk_headers(
@@ -7799,6 +7859,11 @@ class CloudantV1(CloudantBaseService):
         """
         Modify CORS configuration.
 
+        This API is available only for Gen 1 instances. For Gen 2 instances, use the
+        Resource Controller API
+        [`Update a resource
+        instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance)
+        method to set the CORS configuration.
         Sets the CORS configuration. The configuration applies to all databases and all
         account level endpoints in your account.
 
@@ -7813,7 +7878,11 @@ class CloudantV1(CloudantBaseService):
         :param dict headers: A `dict` containing the request headers
         :return: A `DetailedResponse` containing the result, headers and HTTP status code.
         :rtype: DetailedResponse with `dict` result representing a `Ok` object
+
+        Deprecated: this method is deprecated and may be removed in a future release.
         """
+
+        logging.warning('A deprecated operation has been invoked: put_cors_configuration')
 
         if origins is None:
             raise ValueError('origins must be provided')
