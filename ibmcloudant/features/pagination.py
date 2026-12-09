@@ -53,6 +53,9 @@ class PagerType(Enum):
   POST_DESIGN_DOCS = auto()
   POST_FIND = auto()
   POST_INDEX_INFO = auto()
+  """
+  Beta: pagination of post_index_info is currently in beta and may change in future releases.
+  """
   POST_PARTITION_ALL_DOCS = auto()
   POST_PARTITION_FIND = auto()
   POST_PARTITION_SEARCH = auto()
@@ -169,6 +172,7 @@ class Pagination:
     Create a new Pagination.
     client: CloudantV1 - the Cloudant service client
     type: PagerType - the operation type to paginate
+      Note: PagerType.POST_INDEX_INFO is currently in beta and may change in future releases.
     kwargs: dict - the options for the operation
     """
 
