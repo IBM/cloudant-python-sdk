@@ -1,4 +1,4 @@
-# IBM Cloudant Python SDK Version 0.11.16 Detailed Documentation
+# IBM Cloudant Python SDK Version 0.11.17 Detailed Documentation
 
 ## Table of Contents
 
